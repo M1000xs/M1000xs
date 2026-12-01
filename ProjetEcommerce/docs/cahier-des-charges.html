@@ -71,6 +71,7 @@ td.id,td.c{white-space:nowrap;font-weight:600;color:var(--brand)}
 .arch .hot{border-color:var(--brand);background:var(--soft)}
 .arch span{align-self:center;color:var(--brand);font-weight:700}
 footer{font-size:14px;color:var(--mute)}
+@media print{tr,.route li,.sw,.arch,.note{break-inside:avoid}h2,h3{break-after:avoid}.scroll{overflow:visible}section{break-inside:auto}}
 @media(max-width:860px){.cover-top{grid-template-columns:1fr}.route{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.route::before{display:none}.arch{grid-template-columns:1fr}.arch span{transform:rotate(90deg);justify-self:center}.swatches{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
 @media(max-width:600px){.toc,.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:8px 8px}.stack thead{display:none}.stack tr{display:grid;padding:8px 4px}.stack td{display:grid;grid-template-columns:7.5em 1fr;gap:10px;border:0;padding:4px 8px}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute)}.stack tbody tr+tr{border-top:1px solid var(--line)}}
 </style>
