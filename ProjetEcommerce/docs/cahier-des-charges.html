@@ -1,0 +1,388 @@
+<title>Cahier des charges ShopEase</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a document to read, handed to the teacher
+   IDEA the ShopEase storefront itself: its indigo bar, white cards, amber "Populaire" badge
+   PICTURE the purchase route, catalogue to order number, drawn as five stations on one line
+   COLOUR white ground, ink #1f2937, indigo #4f46e5 leading, deep indigo #3730a3, amber #f59e0b accent
+   TYPE Schibsted Grotesk for titles + Hanken Grotesk for text
+   LAYOUT indigo cover band with title left and key figures right, route full width beneath; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1020);--ink:light-dark(#1f2937,#e7e8f3);--mute:light-dark(#5b6472,#a3a7bf);--brand:light-dark(#4f46e5,#8b85ff);--deep:#3730a3;--soft:light-dark(#eef2ff,#1b1c3a);--line:light-dark(#e3e5ee,#2b2d4d);--amber:#f59e0b;--panel:light-dark(#f7f8fc,#15162c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Schibsted Grotesk",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.cover{background:linear-gradient(120deg,#312a99,#4f46e5 65%,#6d4bea);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))}
+.cover-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.logo{display:inline-flex;align-items:center;gap:10px;font:800 22px "Schibsted Grotesk",sans-serif;margin-bottom:28px}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#fff;color:#4f46e5}
+.cover h1{font-size:clamp(36px,5.4vw,56px);font-weight:800}
+.cover .sub{font-size:19px;margin:12px 0 0;color:#e0e7ff;max-width:34em}
+.meta{margin-top:22px;font-size:15px;color:#e0e7ff;line-height:1.7}
+.meta strong{color:#fff;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fig-n{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:14px 16px}
+.fig-n span{display:block;font:800 34px/1 "Schibsted Grotesk",sans-serif}
+.fig-n small{font-size:14px;color:#e0e7ff}
+.route{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:34px;height:3px;background:rgba(255,255,255,.35)}
+.route li{position:relative;background:#fff;color:#1f2937;border-radius:14px;padding:16px;box-shadow:0 6px 18px rgba(20,16,80,.25)}
+.route svg{width:36px;height:36px;display:block;margin-bottom:10px}
+.route h3{font-size:16px;margin-bottom:4px}
+.route p{margin:0;font-size:14px;color:#5b6472;line-height:1.45}
+.route .end{outline:3px solid var(--amber)}
+.tag{display:inline-block;background:var(--amber);color:#1f2937;font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 9px;margin-top:8px;white-space:nowrap}
+.lead{font-size:18px;max-width:46em;margin:0}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px;margin-top:18px;padding:0;list-style:none;counter-reset:t}
+.toc a{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--brand)}
+.toc b{color:var(--brand);font-variant-numeric:tabular-nums;width:1.6em}
+section{scroll-margin-top:16px}
+section h2{font-size:clamp(26px,3vw,32px);color:var(--brand);margin:0 0 14px;display:flex;gap:14px;align-items:baseline}
+section h2 i{font-style:normal;color:var(--ink);opacity:.35}
+section h3{font-size:19px;margin:24px 0 8px}
+section+section{border-top:1px solid var(--line)}
+p{margin:0 0 12px;max-width:46em}
+ul{margin:0 0 12px;padding-left:1.2em;max-width:46em}
+li{margin:4px 0}
+.scroll{overflow-x:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--brand);color:#fff;text-align:left;font-weight:600;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--soft)}
+td.id,td.c{white-space:nowrap;font-weight:600;color:var(--brand)}
+.p-h,.p-m{display:inline-block;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700}
+.p-h{background:var(--brand);color:#fff}.p-m{background:var(--amber);color:#1f2937}
+.note{background:var(--panel);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:12px 16px;max-width:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.sw{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.sw div{height:76px}
+.sw p{margin:0;padding:8px 10px}
+.sw code{color:var(--mute)}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:8px;margin:8px 0 18px}
+.arch div{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);font-size:14px}
+.arch div b{display:block;font-size:15px;margin-bottom:2px}
+.arch .hot{border-color:var(--brand);background:var(--soft)}
+.arch span{align-self:center;color:var(--brand);font-weight:700}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.cover-top{grid-template-columns:1fr}.route{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.route::before{display:none}.arch{grid-template-columns:1fr}.arch span{transform:rotate(90deg);justify-self:center}.swatches{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media(max-width:600px){.toc,.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:8px 8px}.stack thead{display:none}.stack tr{display:grid;padding:8px 4px}.stack td{display:grid;grid-template-columns:7.5em 1fr;gap:10px;border:0;padding:4px 8px}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute)}.stack tbody tr+tr{border-top:1px solid var(--line)}}
+</style>
+
+<header class="band cover">
+  <div class="wrap">
+    <div class="cover-top">
+      <div>
+        <div class="logo"><b>S</b> ShopEase</div>
+        <h1>Cahier des charges</h1>
+        <p class="sub">Site e-commerce généraliste développé en ASP.NET Core MVC : catalogue, panier, commande et gestion des comptes.</p>
+        <div class="meta">
+          Module : Développement d'applications web et multimédia (J2EE, .NET) · LSIM3<br>
+          <strong>Réalisé par :</strong> Ali Ezzet Yahyaoui<br>
+          <strong>Enseignante du cours :</strong> Nesrine Akrout · <strong>Encadrante du TP :</strong> Asma Alakrout<br>
+          Année universitaire 2026-2027 · Version 1.0, décembre 2026
+        </div>
+      </div>
+      <div class="figs">
+        <div class="fig-n"><span>3</span><small>acteurs</small></div>
+        <div class="fig-n"><span>23</span><small>besoins fonctionnels</small></div>
+        <div class="fig-n"><span>7</span><small>entités en base</small></div>
+        <div class="fig-n"><span>10</span><small>scénarios de test</small></div>
+      </div>
+    </div>
+    <ol class="route" aria-label="Parcours d'achat">
+      <li><svg viewBox="0 0 36 36"><rect x="4" y="4" width="12" height="12" rx="3" fill="#4f46e5"/><rect x="20" y="4" width="12" height="12" rx="3" fill="#c7d2fe"/><rect x="4" y="20" width="12" height="12" rx="3" fill="#c7d2fe"/><rect x="20" y="20" width="12" height="12" rx="3" fill="#4f46e5"/></svg><h3>Catalogue</h3><p>Recherche, filtres, tri, 9 produits par page</p></li>
+      <li><svg viewBox="0 0 36 36"><rect x="6" y="4" width="24" height="28" rx="4" fill="#c7d2fe"/><rect x="10" y="8" width="16" height="12" rx="2" fill="#4f46e5"/><rect x="10" y="24" width="10" height="3" rx="1.5" fill="#4f46e5"/></svg><h3>Fiche produit</h3><p>Description, prix, stock, galerie</p></li>
+      <li><svg viewBox="0 0 36 36"><path d="M3 6h5l4 17h17l3-12H10" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="29" r="3" fill="#4f46e5"/><circle cx="27" cy="29" r="3" fill="#4f46e5"/></svg><h3>Panier</h3><p>Quantités, suppression, total et livraison</p></li>
+      <li><svg viewBox="0 0 36 36"><rect x="5" y="4" width="26" height="28" rx="4" fill="#c7d2fe"/><rect x="9" y="10" width="18" height="3" rx="1.5" fill="#4f46e5"/><rect x="9" y="17" width="18" height="3" rx="1.5" fill="#4f46e5"/><rect x="9" y="24" width="11" height="3" rx="1.5" fill="#4f46e5"/></svg><h3>Validation</h3><p>Adresse d'expédition et mode de paiement</p></li>
+      <li class="end"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#d1fae5"/><path d="M11 18l5 5 9-10" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Confirmation</h3><p>Numéro de commande généré</p><span class="tag">CMD-20261117-3B8956</span></li>
+    </ol>
+  </div>
+</header>
+
+<main>
+<div class="band"><div class="wrap">
+  <p class="lead">ShopEase permet à un visiteur de trouver un produit, de remplir un panier et de commander en quelques clics, et donne à l'administrateur un outil pour suivre le catalogue, le stock et les commandes.</p>
+  <ol class="toc">
+    <li><a href="#s1"><b>1</b>Présentation générale du projet</a></li>
+    <li><a href="#s8"><b>8</b>Modèle de données</a></li>
+    <li><a href="#s2"><b>2</b>Objectifs du projet</a></li>
+    <li><a href="#s9"><b>9</b>Architecture de l'application</a></li>
+    <li><a href="#s3"><b>3</b>Périmètre et acteurs</a></li>
+    <li><a href="#s10"><b>10</b>Charte graphique et interface</a></li>
+    <li><a href="#s4"><b>4</b>Technologies et outils</a></li>
+    <li><a href="#s11"><b>11</b>Contraintes du projet</a></li>
+    <li><a href="#s5"><b>5</b>Besoins fonctionnels</a></li>
+    <li><a href="#s12"><b>12</b>Planification</a></li>
+    <li><a href="#s6"><b>6</b>Besoins non fonctionnels</a></li>
+    <li><a href="#s13"><b>13</b>Plan de tests</a></li>
+    <li><a href="#s7"><b>7</b>Règles de gestion</a></li>
+    <li><a href="#s14"><b>14</b>Livrables attendus</a></li>
+  </ol>
+</div></div>
+
+<section id="s1" class="band"><div class="wrap">
+  <h2><i>1</i>Présentation générale du projet</h2>
+  <p><strong>Contexte.</strong> Les achats en ligne font désormais partie du quotidien. Une boutique a besoin d'un site simple pour présenter ses produits, encaisser des commandes et suivre leur livraison, sans dépendre d'une plateforme externe.</p>
+  <p><strong>Description.</strong> ShopEase est une boutique en ligne généraliste (informatique, téléphonie, maison, mode, sport, livres). Les clients consultent et recherchent les produits, remplissent un panier, passent commande et gèrent leur compte. Un espace administrateur permet de gérer les produits et les commandes.</p>
+  <p><strong>Problématique.</strong> Comment concevoir une plateforme de vente simple, sécurisée et agréable, qui facilite l'achat pour le client et la gestion pour l'administrateur ?</p>
+</div></section>
+
+<section id="s2" class="band"><div class="wrap">
+  <h2><i>2</i>Objectifs du projet</h2>
+  <div class="two">
+    <div>
+      <h3>Objectifs généraux</h3>
+      <ul>
+        <li>Développer une application e-commerce complète selon l'architecture MVC.</li>
+        <li>Offrir un parcours d'achat clair, du catalogue à la confirmation.</li>
+        <li>Donner à l'administrateur un tableau de bord et des outils de gestion.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Objectifs pédagogiques</h3>
+      <ul>
+        <li>Maîtriser ASP.NET Core MVC, C# et Entity Framework Core.</li>
+        <li>Suivre les étapes d'un projet : analyse, conception, développement, tests.</li>
+        <li>Mettre en pratique l'authentification, les rôles et la validation des données.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="s3" class="band"><div class="wrap">
+  <h2><i>3</i>Périmètre et acteurs</h2>
+  <p>Trois profils utilisent le site ; chacun a les droits du précédent, plus les siens.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Acteur</th><th>Description</th><th>Droits principaux</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Acteur" class="c">Visiteur</td><td data-l="Description">Personne non connectée</td><td data-l="Droits">Consulter l'accueil et le catalogue, rechercher, filtrer, trier, remplir un panier, s'inscrire, se connecter</td></tr>
+      <tr><td data-l="Acteur" class="c">Client</td><td data-l="Description">Utilisateur inscrit et connecté</td><td data-l="Droits">Valider une commande, payer, modifier son profil et son mot de passe, consulter l'historique de ses commandes</td></tr>
+      <tr><td data-l="Acteur" class="c">Administrateur</td><td data-l="Description">Gestionnaire de la boutique</td><td data-l="Droits">Tableau de bord, CRUD des produits avec image, suivi des commandes et changement de statut</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><strong>Hors périmètre :</strong> paiement bancaire réel (la carte est simulée), envoi d'e-mails, gestion des retours, application mobile native, multi-langue et multi-devise (le site est en français, les prix en dinars tunisiens).</p>
+</div></section>
+
+<section id="s4" class="band"><div class="wrap">
+  <h2><i>4</i>Technologies et outils</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Domaine</th><th>Technologie</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Domaine">Framework backend</td><td data-l="Technologie">ASP.NET Core 8 MVC</td></tr>
+      <tr><td data-l="Domaine">Langage</td><td data-l="Technologie">C#</td></tr>
+      <tr><td data-l="Domaine">Accès aux données</td><td data-l="Technologie">Entity Framework Core 8 (Code First, migrations)</td></tr>
+      <tr><td data-l="Domaine">Base de données</td><td data-l="Technologie">SQLite (fichier shopease.db), remplaçable par SQL Server</td></tr>
+      <tr><td data-l="Domaine">Authentification</td><td data-l="Technologie">ASP.NET Core Identity, rôles Admin et Client</td></tr>
+      <tr><td data-l="Domaine">Frontend</td><td data-l="Technologie">Vues Razor, HTML5, CSS3, Bootstrap 5, jQuery Validation</td></tr>
+      <tr><td data-l="Domaine">Environnement</td><td data-l="Technologie">.NET SDK 8, Visual Studio ou VS Code, Git</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="s5" class="band"><div class="wrap">
+  <h2><i>5</i>Besoins fonctionnels</h2>
+  <p>Priorité : <span class="p-h">H</span> haute, exigée par le sujet · <span class="p-m">M</span> moyenne, ajoutée pour la qualité du projet.</p>
+  <h3>5.1 Partie visiteur et client</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>ID</th><th>Fonctionnalité</th><th>Description</th><th>Prio.</th></tr></thead>
+    <tbody>
+      <tr><td data-l="ID" class="id">C01</td><td data-l="Fonction">Page d'accueil</td><td data-l="Description">Bannière, catégories, produits populaires et nouveautés</td><td data-l="Priorité"><span class="p-m">M</span></td></tr>
+      <tr><td data-l="ID" class="id">C02</td><td data-l="Fonction">Liste paginée</td><td data-l="Description">Produits en cartes, 9 par page, numéros de page, Précédent / Suivant</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C03</td><td data-l="Fonction">Recherche</td><td data-l="Description">Mot-clé dans le nom ou la description</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C04</td><td data-l="Fonction">Filtres</td><td data-l="Description">Catégorie, prix minimum et maximum, en stock uniquement</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C05</td><td data-l="Fonction">Tri</td><td data-l="Description">Popularité, nouveautés, note, prix croissant ou décroissant, nom</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C06</td><td data-l="Fonction">Détail du produit</td><td data-l="Description">Description, prix, note, stock, galerie d'images, produits similaires</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C07</td><td data-l="Fonction">Ajout au panier</td><td data-l="Description">Ajouter un produit avec une quantité ; badge du panier dans la barre de navigation</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C08</td><td data-l="Fonction">Modification des quantités</td><td data-l="Description">Boutons − / + ou saisie directe</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C09</td><td data-l="Fonction">Suppression</td><td data-l="Description">Retirer un article ou vider le panier</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C10</td><td data-l="Fonction">Calcul du total</td><td data-l="Description">Sous-total, frais de livraison et total général</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C11</td><td data-l="Fonction">Panier conservé</td><td data-l="Description">Le panier d'un visiteur est fusionné avec son compte à la connexion</td><td data-l="Priorité"><span class="p-m">M</span></td></tr>
+      <tr><td data-l="ID" class="id">C12</td><td data-l="Fonction">Validation de commande</td><td data-l="Description">Nom, adresse, ville, code postal, pays, téléphone, pré-remplis depuis le profil</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C13</td><td data-l="Fonction">Paiement</td><td data-l="Description">Carte bancaire simulée ou paiement à la livraison</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C14</td><td data-l="Fonction">Confirmation</td><td data-l="Description">Numéro de commande unique et récapitulatif</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C15</td><td data-l="Fonction">Inscription</td><td data-l="Description">Prénom, nom, e-mail, mot de passe, avec validation des champs</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C16</td><td data-l="Fonction">Connexion / déconnexion</td><td data-l="Description">Authentification sécurisée, option « Se souvenir de moi »</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C17</td><td data-l="Fonction">Profil</td><td data-l="Description">Modifier ses informations personnelles et son mot de passe</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+      <tr><td data-l="ID" class="id">C18</td><td data-l="Fonction">Historique</td><td data-l="Description">Liste de ses commandes, statut et détail de chacune</td><td data-l="Priorité"><span class="p-h">H</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3>5.2 Partie administrateur</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>ID</th><th>Fonctionnalité</th><th>Description</th><th>Prio.</th></tr></thead>
+    <tbody>
+      <tr><td data-l="ID" class="id">A01</td><td data-l="Fonction">Tableau de bord</td><td data-l="Description">Chiffre d'affaires, commandes, produits, ruptures, utilisateurs, meilleures ventes</td><td data-l="Priorité"><span class="p-m">M</span></td></tr>
+      <tr><td data-l="ID" class="id">A02</td><td data-l="Fonction">Gestion des produits</td><td data-l="Description">Ajouter, modifier, supprimer, rechercher, avec envoi d'image</td><td data-l="Priorité"><span class="p-m">M</span></td></tr>
+      <tr><td data-l="ID" class="id">A03</td><td data-l="Fonction">Gestion des stocks</td><td data-l="Description">Mise à jour des quantités, ruptures signalées en rouge</td><td data-l="Priorité"><span class="p-m">M</span></td></tr>
+      <tr><td data-l="ID" class="id">A04</td><td data-l="Fonction">Liste des commandes</td><td data-l="Description">Toutes les commandes, filtre par statut, détail de chacune</td><td data-l="Priorité"><span class="p-m">M</span></td></tr>
+      <tr><td data-l="ID" class="id">A05</td><td data-l="Fonction">Statut des commandes</td><td data-l="Description">En attente, Payée, Expédiée, Livrée, Annulée</td><td data-l="Priorité"><span class="p-m">M</span></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="s6" class="band"><div class="wrap">
+  <h2><i>6</i>Besoins non fonctionnels</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Critère</th><th>Exigence</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Critère" class="c">Sécurité</td><td data-l="Exigence">Mots de passe hachés (Identity), 6 caractères dont un chiffre, verrouillage après plusieurs échecs, jeton anti-CSRF sur chaque formulaire, pages protégées par rôle</td></tr>
+      <tr><td data-l="Critère" class="c">Confidentialité</td><td data-l="Exigence">Aucune donnée bancaire enregistrée ; images envoyées limitées à jpg, png, webp, svg de 2 Mo</td></tr>
+      <tr><td data-l="Critère" class="c">Fiabilité</td><td data-l="Exigence">Commande créée dans une transaction : stock vérifié et décrémenté, panier vidé, tout ou rien</td></tr>
+      <tr><td data-l="Critère" class="c">Performance</td><td data-l="Exigence">Pagination côté serveur : seuls les produits de la page sont chargés</td></tr>
+      <tr><td data-l="Critère" class="c">Ergonomie</td><td data-l="Exigence">Interface en français, messages de confirmation et d'erreur clairs, validation côté client et serveur</td></tr>
+      <tr><td data-l="Critère" class="c">Responsive</td><td data-l="Exigence">Affichage adapté à l'ordinateur, la tablette et le téléphone</td></tr>
+      <tr><td data-l="Critère" class="c">Maintenabilité</td><td data-l="Exigence">Séparation Models / Views / Controllers, logique métier dans des services injectés, code commenté</td></tr>
+      <tr><td data-l="Critère" class="c">Portabilité</td><td data-l="Exigence">Lancement par <code>dotnet run</code> ; base créée et remplie automatiquement</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="s7" class="band"><div class="wrap">
+  <h2><i>7</i>Règles de gestion</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>N°</th><th>Règle</th></tr></thead>
+    <tbody>
+      <tr><td data-l="N°" class="id">RG01</td><td data-l="Règle">Un e-mail ne peut être associé qu'à un seul compte.</td></tr>
+      <tr><td data-l="N°" class="id">RG02</td><td data-l="Règle">Un client doit être connecté pour valider une commande.</td></tr>
+      <tr><td data-l="N°" class="id">RG03</td><td data-l="Règle">Un produit appartient à une seule catégorie ; une catégorie contient plusieurs produits.</td></tr>
+      <tr><td data-l="N°" class="id">RG04</td><td data-l="Règle">Un produit en rupture ne peut pas être ajouté au panier ; la quantité est limitée au stock et à 99.</td></tr>
+      <tr><td data-l="N°" class="id">RG05</td><td data-l="Règle">La livraison coûte 8 DT ; elle est offerte dès 300 DT d'achat.</td></tr>
+      <tr><td data-l="N°" class="id">RG06</td><td data-l="Règle">Total = somme des (prix unitaire × quantité) + frais de livraison.</td></tr>
+      <tr><td data-l="N°" class="id">RG07</td><td data-l="Règle">Le nom et le prix sont copiés dans la ligne de commande au moment de l'achat.</td></tr>
+      <tr><td data-l="N°" class="id">RG08</td><td data-l="Règle">Le numéro de commande suit le format CMD-AAAAMMJJ-XXXXXX.</td></tr>
+      <tr><td data-l="N°" class="id">RG09</td><td data-l="Règle">À la validation, le stock diminue et le nombre de ventes (popularité) augmente.</td></tr>
+      <tr><td data-l="N°" class="id">RG10</td><td data-l="Règle">Carte : statut « Payée » ; paiement à la livraison : statut « En attente ».</td></tr>
+      <tr><td data-l="N°" class="id">RG11</td><td data-l="Règle">Une commande annulée remet ses articles en stock et ne change plus de statut.</td></tr>
+      <tr><td data-l="N°" class="id">RG12</td><td data-l="Règle">Un produit déjà commandé ne peut pas être supprimé ; on met son stock à 0.</td></tr>
+      <tr><td data-l="N°" class="id">RG13</td><td data-l="Règle">Seul l'administrateur accède à l'espace d'administration.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="s8" class="band"><div class="wrap">
+  <h2><i>8</i>Modèle de données</h2>
+  <p>Sept entités métier, plus les tables d'Identity pour les rôles. Le diagramme de classes et le schéma relationnel complets sont fournis dans le dossier <code>docs/</code>.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Entité</th><th>Attributs principaux</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Entité" class="c">Category</td><td data-l="Attributs">Id, Name (unique), Description</td></tr>
+      <tr><td data-l="Entité" class="c">Product</td><td data-l="Attributs">Id, Name, Description, Price, Stock, ImageUrl, SalesCount, Rating, CreatedAt, CategoryId</td></tr>
+      <tr><td data-l="Entité" class="c">ProductImage</td><td data-l="Attributs">Id, Url, ProductId</td></tr>
+      <tr><td data-l="Entité" class="c">ApplicationUser</td><td data-l="Attributs">Id, Email, PasswordHash, FirstName, LastName, PhoneNumber, Address, City, PostalCode, RegisteredAt</td></tr>
+      <tr><td data-l="Entité" class="c">CartItem</td><td data-l="Attributs">Id, CartId (utilisateur ou cookie anonyme), ProductId, Quantity, AddedAt</td></tr>
+      <tr><td data-l="Entité" class="c">Order</td><td data-l="Attributs">Id, OrderNumber (unique), UserId, OrderDate, Status, PaymentMethod, SubTotal, ShippingCost, Total, adresse de livraison</td></tr>
+      <tr><td data-l="Entité" class="c">OrderItem</td><td data-l="Attributs">Id, OrderId, ProductId, ProductName, UnitPrice, Quantity</td></tr>
+    </tbody>
+  </table></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Relation</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Relation">Category – Product</td><td data-l="Type">Un-à-plusieurs (1,N)</td></tr>
+      <tr><td data-l="Relation">Product – ProductImage</td><td data-l="Type">Un-à-plusieurs (1,N)</td></tr>
+      <tr><td data-l="Relation">ApplicationUser – Order</td><td data-l="Type">Un-à-plusieurs (1,N)</td></tr>
+      <tr><td data-l="Relation">Order – OrderItem</td><td data-l="Type">Un-à-plusieurs (1,N), au moins une ligne</td></tr>
+      <tr><td data-l="Relation">Product – OrderItem</td><td data-l="Type">Un-à-plusieurs (1,N)</td></tr>
+      <tr><td data-l="Relation">Panier – Product (via CartItem)</td><td data-l="Type">Plusieurs-à-plusieurs (N,N)</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="s9" class="band"><div class="wrap">
+  <h2><i>9</i>Architecture de l'application</h2>
+  <p>L'application suit le modèle MVC : chaque requête arrive sur un contrôleur, qui passe par un service métier et par EF Core, puis renvoie une vue Razor.</p>
+  <div class="arch">
+    <div><b>Navigateur</b>Pages HTML, formulaires</div><span>→</span>
+    <div class="hot"><b>Contrôleurs</b>Reçoivent la requête, renvoient la vue</div><span>→</span>
+    <div><b>Services</b>CartService, OrderService</div><span>→</span>
+    <div><b>EF Core + SQLite</b>ApplicationDbContext, migrations</div>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Zone</th><th>Contrôleurs</th><th>Vues principales</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Zone" class="c">Client</td><td data-l="Contrôleurs">Home, Products, Cart, Orders, Account</td><td data-l="Vues">Accueil, Catalogue, Détails, Panier, Checkout, Confirmation, Login, Register, Profile</td></tr>
+      <tr><td data-l="Zone" class="c">Administration</td><td data-l="Contrôleurs">Dashboard, Products, Orders (zone Admin)</td><td data-l="Vues">Tableau de bord, liste et formulaire des produits, liste et détail des commandes</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="s10" class="band"><div class="wrap">
+  <h2><i>10</i>Charte graphique et interface</h2>
+  <p>Un design moderne et lisible, construit autour d'un indigo franc et d'une touche ambre pour ce qui doit attirer l'œil.</p>
+  <div class="swatches">
+    <div class="sw"><div style="background:#4f46e5"></div><p>Indigo principal<br><code>#4F46E5</code></p></div>
+    <div class="sw"><div style="background:#3730a3"></div><p>Indigo foncé<br><code>#3730A3</code></p></div>
+    <div class="sw"><div style="background:#eef2ff"></div><p>Indigo clair<br><code>#EEF2FF</code></p></div>
+    <div class="sw"><div style="background:#f59e0b"></div><p>Ambre<br><code>#F59E0B</code></p></div>
+    <div class="sw"><div style="background:#111827"></div><p>Pied de page<br><code>#111827</code></p></div>
+  </div>
+  <ul>
+    <li>Barre de navigation en dégradé indigo : accueil, catalogue, recherche, panier avec badge, compte.</li>
+    <li>Cartes produits : image carrée, catégorie, nom, note en étoiles, prix et bouton « Ajouter » ; badges « Populaire » et « Rupture ».</li>
+    <li>Parcours de commande en trois étapes numérotées : Panier, Livraison et paiement, Confirmation.</li>
+    <li>Coins arrondis, espaces aérés, messages de succès et d'erreur en haut de page.</li>
+    <li>Administration sobre : menu latéral, cartes de statistiques, tableaux et formulaires.</li>
+  </ul>
+</div></section>
+
+<section id="s11" class="band"><div class="wrap">
+  <h2><i>11</i>Contraintes du projet</h2>
+  <ul>
+    <li><strong>Techniques :</strong> ASP.NET Core MVC pour les contrôleurs et les vues, ADO.NET ou Entity Framework Core pour les données (EF Core retenu).</li>
+    <li><strong>Organisationnelles :</strong> projet individuel réalisé durant l'année universitaire 2026-2027.</li>
+    <li><strong>Pédagogiques :</strong> code complet, commenté et cohérent, respectant la séparation Models / Views / Controllers.</li>
+    <li><strong>Fonctionnelles :</strong> paiement par carte simulé uniquement, aucune transaction réelle.</li>
+  </ul>
+</div></section>
+
+<section id="s12" class="band"><div class="wrap">
+  <h2><i>12</i>Planification</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Étape</th><th>Contenu</th><th>Durée estimée</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Étape" class="id">1</td><td data-l="Contenu">Analyse et conception : cahier des charges, diagramme de classes, schéma relationnel</td><td data-l="Durée">1 semaine</td></tr>
+      <tr><td data-l="Étape" class="id">2</td><td data-l="Contenu">Création du projet, modèles, DbContext, migration initiale, données de démonstration</td><td data-l="Durée">3 à 4 jours</td></tr>
+      <tr><td data-l="Étape" class="id">3</td><td data-l="Contenu">Catalogue, filtres, pagination et page de détails</td><td data-l="Durée">1 semaine</td></tr>
+      <tr><td data-l="Étape" class="id">4</td><td data-l="Contenu">Panier, commande, paiement simulé et confirmation</td><td data-l="Durée">1 semaine</td></tr>
+      <tr><td data-l="Étape" class="id">5</td><td data-l="Contenu">Comptes utilisateurs, profil, historique, puis espace administrateur</td><td data-l="Durée">1 à 2 semaines</td></tr>
+      <tr><td data-l="Étape" class="id">6</td><td data-l="Contenu">Tests, corrections, captures et présentation</td><td data-l="Durée">1 semaine</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="s13" class="band"><div class="wrap">
+  <h2><i>13</i>Plan de tests</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>N°</th><th>Scénario</th><th>Résultat attendu</th></tr></thead>
+    <tbody>
+      <tr><td data-l="N°" class="id">T01</td><td data-l="Scénario">Ouvrir le catalogue, aller en page 2</td><td data-l="Attendu">9 produits par page, la page 2 est active</td></tr>
+      <tr><td data-l="N°" class="id">T02</td><td data-l="Scénario">Filtrer Informatique, 100 à 1000 DT, tri prix croissant</td><td data-l="Attendu">Seuls les produits correspondants, du moins cher au plus cher</td></tr>
+      <tr><td data-l="N°" class="id">T03</td><td data-l="Scénario">Ouvrir un produit en rupture</td><td data-l="Attendu">Le bouton « Ajouter au panier » est désactivé</td></tr>
+      <tr><td data-l="N°" class="id">T04</td><td data-l="Scénario">Ajouter deux produits, changer une quantité, en supprimer un</td><td data-l="Attendu">Le total et le badge du panier se mettent à jour</td></tr>
+      <tr><td data-l="N°" class="id">T05</td><td data-l="Scénario">Valider la commande sans être connecté</td><td data-l="Attendu">Redirection vers la connexion, puis retour avec le panier conservé</td></tr>
+      <tr><td data-l="N°" class="id">T06</td><td data-l="Scénario">Payer avec une carte invalide</td><td data-l="Attendu">Erreurs sur le numéro, l'expiration et le CVV ; aucune commande créée</td></tr>
+      <tr><td data-l="N°" class="id">T07</td><td data-l="Scénario">Payer avec une carte valide</td><td data-l="Attendu">Numéro CMD-… affiché, stock diminué, panier vidé</td></tr>
+      <tr><td data-l="N°" class="id">T08</td><td data-l="Scénario">Ouvrir son profil</td><td data-l="Attendu">La nouvelle commande apparaît dans l'historique</td></tr>
+      <tr><td data-l="N°" class="id">T09</td><td data-l="Scénario">Un client ouvre /Admin</td><td data-l="Attendu">Accès refusé</td></tr>
+      <tr><td data-l="N°" class="id">T10</td><td data-l="Scénario">L'administrateur annule une commande</td><td data-l="Attendu">Statut « Annulée », articles remis en stock</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="s14" class="band"><div class="wrap">
+  <h2><i>14</i>Livrables attendus</h2>
+  <ul>
+    <li>Code source complet du projet ShopEase (solution ASP.NET Core).</li>
+    <li>Présentation PowerPoint des différentes interfaces de l'application.</li>
+    <li>Diagramme de classes.</li>
+    <li>Schéma de la base de données et script SQL de création.</li>
+    <li>Le présent cahier des charges.</li>
+  </ul>
+  <footer>ShopEase · Cahier des charges · Version 1.0 · Année universitaire 2026-2027</footer>
+</div></section>
+</main>
